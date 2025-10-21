@@ -5,6 +5,7 @@ from datetime import datetime
 from odoo.exceptions import ValidationError
 
 
+
 class NewModule(models.Model):
     _inherit = 'stock.move'
 
