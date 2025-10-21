@@ -5,6 +5,7 @@ from datetime import datetime
 from odoo.exceptions import ValidationError
 
 
+
 class NewModule(models.Model):
     _inherit = 'stock.move'
 
@@ -24,6 +25,16 @@ class NewModule(models.Model):
                 rec.sales_qty = False
                 rec.sales_uom_id = False
 
+class UomUom(models.Model):
+    _inherit = 'uom.uom'
+
+    x_kgexch = fields.Integer(string="Kg Exchange", required=True, default=1)
+
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    x_customer_po = fields.Text(string="Customer P.O", required=False, )
+
 class PickingCustomer(models.Model):
     _inherit = 'stock.picking'
 
@@ -34,7 +45,7 @@ class PickingCustomer(models.Model):
         for rec in self:
             sale_obj = self.env['sale.order'].search([('name', '=', rec.origin)],limit=1)
             if sale_obj:
-                rec.x_customer_po = sale_obj.x_customer_po
+                rec.sudo().x_customer_po = sale_obj.x_customer_po
             else:
-                rec.x_customer_po = False
+                rec.sudo().x_customer_po = False
 
